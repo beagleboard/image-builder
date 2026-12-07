@@ -1579,7 +1579,7 @@ EOF
 		--exclude './proc/**' --exclude './sys/**' --exclude './dev/**' --exclude './run/**' \
 		--source-name "${export_filename}" \
 		--output spdx-json="$SPDX_OUTPUT" \
-		--output cyclonedx-json@1.5="$CDX_OUTPUT"
+		--output cyclonedx-json@1.7="$CDX_OUTPUT"
 
 ###	# Optional: push to Dependency-Track (set DTRACK_URL / DTRACK_API_KEY in CI secrets)
 ###	if [ -n "${DTRACK_URL}" ] && [ -n "${DTRACK_API_KEY}" ]; then
