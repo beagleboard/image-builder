@@ -1571,11 +1571,29 @@ package:
       - squashed
 EOF
 
-	SYFT_OUTPUT="${DIR}/deploy/${export_filename}/syft.spdx.json"
+	SBOM_DIR="${DIR}/deploy/${export_filename}"
+	SPDX_OUTPUT="${SBOM_DIR}/syft.spdx.json"
+	CDX_OUTPUT="${SBOM_DIR}/syft.cdx.json"
 
-	#https://github.com/raspberrypi/cve-list
-	/usr/bin/syft scan -c "$SYFT_CONF" dir:"${tempdir}" --exclude './proc/**' --exclude './sys/**' --exclude './dev/**'  --exclude './run/**' --output json="$SYFT_OUTPUT"
-	xz "$SYFT_OUTPUT"
+	/usr/bin/syft scan -c "$SYFT_CONF" dir:"${tempdir}" \
+		--exclude './proc/**' --exclude './sys/**' --exclude './dev/**' --exclude './run/**' \
+		--source-name "${export_filename}" \
+		--output spdx-json="$SPDX_OUTPUT" \
+		--output cyclonedx-json@1.5="$CDX_OUTPUT"
+
+###	# Optional: push to Dependency-Track (set DTRACK_URL / DTRACK_API_KEY in CI secrets)
+###	if [ -n "${DTRACK_URL}" ] && [ -n "${DTRACK_API_KEY}" ]; then
+###		curl -sSf -X POST "${DTRACK_URL}/api/v1/bom" \
+###			-H "X-Api-Key: ${DTRACK_API_KEY}" \
+###			--form-string "autoCreate=true" \
+###			--form-string "projectName=${export_filename}" \
+###			--form-string "projectVersion=$(date +%Y-%m-%d)" \
+###			-F "bom=@${CDX_OUTPUT}" \
+###			|| echo "Log: Dependency-Track upload failed (non-fatal)"
+###	fi
+
+	xz "$SPDX_OUTPUT"
+	xz "$CDX_OUTPUT"
 fi
 
 cd "${tempdir}" || true
