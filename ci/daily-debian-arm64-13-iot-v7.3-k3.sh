@@ -14,64 +14,6 @@ r_kernel="7.3"
 unset r_support_date
 unset r_board_adv
 
-compress_snapshot_image () {
-	yml_file="${device}-${export_filename}-${filesize}.img.xz.yml.txt"
-	sudo -uvoodoo mkdir -p /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
-	sync
-
-	echo "- name: ${r_board} ${debian_short} ${r_name} ${time}" >> ${yml_file}
-	if [ -n "$r_support_date" ]; then
-		echo "  description: ${debian_long} with ${r_description} for ${r_board}${r_board_adv} based on ${r_processor} processor running linux ${r_kernel}, mainline support till ${r_support_date}." >> "${yml_file}"
-	else
-		echo "  description: ${debian_long} with ${r_description} for ${r_board}${r_board_adv} based on ${r_processor} processor running linux ${r_kernel}." >> "${yml_file}"
-	fi
-	echo "  icon: https://media.githubusercontent.com/media/beagleboard/bb-imager-rs/refs/heads/main/assets/os/debian.png" >> ${yml_file}
-	echo "  url: https://files.beagle.cc/file/beagleboard-public-2021/images/${device}-${export_filename}-${filesize}.img.xz" >> ${yml_file}
-	echo "  bmap: https://raw.githubusercontent.com/beagleboard/distros/refs/heads/main/bmap-temp/${device}-${export_filename}-${filesize}.bmap" >> ${yml_file}
-	if [ -f ./syft.spdx.json.xz ] ; then
-		#Legacy
-		echo "  sbom: https://raw.githubusercontent.com/beagleboard/sbom-archive/refs/heads/main/sbom/${device}-${export_filename}-${filesize}.syft.spdx.json.xz" >> ${yml_file}
-		#Future
-		echo "  spdx-json: https://raw.githubusercontent.com/beagleboard/sbom-archive/refs/heads/main/sbom/${device}-${export_filename}-${filesize}.syft.spdx.json.xz" >> ${yml_file}
-	fi
-	if [ -f ./syft.cdx.json.xz ] ; then
-		echo "  cyclonedx-json: https://raw.githubusercontent.com/beagleboard/sbom-archive/refs/heads/main/sbom/${device}-${export_filename}-${filesize}.syft.cdx.json.xz" >> ${yml_file}
-	fi
-
-	extract_size=$(du -b ./${device}-${export_filename}-${filesize}.img | awk '{print $1}')
-	echo "  extract_size: ${extract_size}" >> ${yml_file}
-	extract_sha256=$(sha256sum ./${device}-${export_filename}-${filesize}.img | awk '{print $1}')
-	echo "  extract_sha256: ${extract_sha256}" >> ${yml_file}
-
-	echo "Creating... ${device}-${export_filename}-${filesize}.bmap"
-	bmaptool -d create -o ./${device}-${export_filename}-${filesize}.bmap ./${device}-${export_filename}-${filesize}.img
-
-	echo "Compressing... ${device}-${export_filename}-${filesize}.img"
-	xz -T0 -z ${device}-${export_filename}-${filesize}.img
-	sync
-
-	image_download_size=$(du -b ./${device}-${export_filename}-${filesize}.img.xz | awk '{print $1}')
-	echo "  image_download_size: ${image_download_size}" >> ${yml_file}
-	image_download_sha256=$(sha256sum ./${device}-${export_filename}-${filesize}.img.xz | awk '{print $1}')
-	echo "  image_download_sha256: ${image_download_sha256}" >> ${yml_file}
-
-	echo "  release_date: '${time}'" >> ${yml_file}
-	echo "  init_format: sysconf" >> ${yml_file}
-	echo "  devices:" >> ${yml_file}
-	echo "    - ${r_devices}" >> ${yml_file}
-	echo "    - recommended" >> ${yml_file}
-
-	sync
-
-	sha256sum ${device}-${export_filename}-${filesize}.img.xz > ${device}-${export_filename}-${filesize}.img.xz.sha256sum
-	sudo -uvoodoo cp -v ./${device}-${export_filename}-${filesize}.bmap /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
-	sudo -uvoodoo cp -v ./${device}-${export_filename}-${filesize}.img.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
-	sudo -uvoodoo cp -v ./${device}-${export_filename}-${filesize}.img.xz.sha256sum /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
-	sudo -uvoodoo cp -v ./${device}-${export_filename}-${filesize}.img.xz.yml.txt /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
-	sudo -uvoodoo cp -v ./syft.spdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.spdx.json.xz || true
-	sudo -uvoodoo cp -v ./syft.cdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.cdx.json.xz || true
-}
-
 source "$(dirname "$0")/common.sh"
 
 if [ -d ./deploy ] ; then
