@@ -14,21 +14,13 @@ ci_build_rootfs
 if [ -d ./deploy/${export_filename}/ ] ; then
 	cd ./deploy/${export_filename}/
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} beagleplay-${export_filename} --dtb beagleplay-swap"
-	sudo ./setup_sdcard.sh --img-${filesize} beagleplay-${export_filename} --dtb beagleplay-swap
-	after_sdcard
+	ci_setup_sdcard beagleplay --dtb beagleplay-swap
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} beagleplay-emmc-flasher-${export_filename} --dtb beagleplay-swap --enable-extlinux-flasher"
-	sudo ./setup_sdcard.sh --img-${filesize} beagleplay-emmc-flasher-${export_filename} --dtb beagleplay-swap --enable-extlinux-flasher
-	after_sdcard
+	ci_setup_sdcard beagleplay-emmc-flasher --dtb beagleplay-swap --enable-extlinux-flasher
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} pocketbeagle2-${export_filename} --dtb pocketbeagle2-swap"
-	sudo ./setup_sdcard.sh --img-${filesize} pocketbeagle2-${export_filename} --dtb pocketbeagle2-swap
-	after_sdcard
+	ci_setup_sdcard pocketbeagle2 --dtb pocketbeagle2-swap
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} pocketbeagle2-workshop-${export_filename} --dtb pocketbeagle2-swap --enable-load-pb2-workshop"
-	sudo ./setup_sdcard.sh --img-${filesize} pocketbeagle2-workshop-${export_filename} --dtb pocketbeagle2-swap --enable-load-pb2-workshop
-	after_sdcard
+	ci_setup_sdcard pocketbeagle2-workshop --dtb pocketbeagle2-swap --enable-load-pb2-workshop
 
 	cd ../
 

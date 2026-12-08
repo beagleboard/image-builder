@@ -14,9 +14,7 @@ ci_build_rootfs
 if [ -d ./deploy/${export_filename}/ ] ; then
 	cd ./deploy/${export_filename}/
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} beagley-ai-${export_filename} --dtb beagley-ai-swap"
-	sudo ./setup_sdcard.sh --img-${filesize} beagley-ai-${export_filename} --dtb beagley-ai-swap
-	after_sdcard
+	ci_setup_sdcard beagley-ai --dtb beagley-ai-swap
 
 	cd ../
 

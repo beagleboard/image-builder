@@ -14,9 +14,7 @@ ci_build_rootfs
 if [ -d ./deploy/${export_filename}/ ] ; then
 	cd ./deploy/${export_filename}/
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} am335x-${export_filename} --dtb beaglebone-fat-swap"
-	sudo ./setup_sdcard.sh --img-${filesize} am335x-${export_filename} --dtb beaglebone-fat-swap
-	after_sdcard
+	ci_setup_sdcard am335x --dtb beaglebone-fat-swap
 
 	cd ../
 

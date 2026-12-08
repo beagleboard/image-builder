@@ -81,3 +81,12 @@ ci_build_rootfs () {
 
 	source .project
 }
+
+# ci_setup_sdcard <board> <setup_sdcard.sh options...>
+#   ci_setup_sdcard beagleplay --dtb beagleplay-swap
+ci_setup_sdcard () {
+	local board="$1" ; shift
+	echo "sudo ./setup_sdcard.sh --img-${filesize} ${board}-${export_filename} $*"
+	sudo ./setup_sdcard.sh --img-${filesize} ${board}-${export_filename} "$@"
+	after_sdcard
+}
