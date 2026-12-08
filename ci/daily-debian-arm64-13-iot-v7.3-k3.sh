@@ -1,7 +1,5 @@
 #!/bin/bash
 
-export apt_proxy=192.168.1.10:3142/
-
 config=bb.org-debian-trixie-iot-v7.3-k3-arm64
 filesize=10gb
 rootfs="debian-arm64-13-iot-v7.3-k3"

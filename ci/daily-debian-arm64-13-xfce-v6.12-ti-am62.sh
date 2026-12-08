@@ -1,7 +1,5 @@
 #!/bin/bash
 
-export apt_proxy=192.168.1.10:3142/
-
 config=bb.org-debian-trixie-xfce-v6.12-ti-arm64-k3-am62
 filesize=12gb
 rootfs="debian-arm64-13-xfce-v6.12-ti"

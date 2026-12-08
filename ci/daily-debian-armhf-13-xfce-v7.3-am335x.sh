@@ -1,7 +1,5 @@
 #!/bin/bash
 
-export apt_proxy=192.168.1.10:3142/
-
 config=bb.org-debian-trixie-xfce-v7.3-armhf-am335x
 filesize=12gb
 rootfs="debian-armhf-13-xfce-v7.3"

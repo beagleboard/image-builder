@@ -1,7 +1,5 @@
 #!/bin/bash
 
-export apt_proxy=192.168.1.10:3142/
-
 config=bb.org-debian-trixie-console-riscv64
 filesize=4gb
 rootfs="debian-riscv64-trixie-minimal"

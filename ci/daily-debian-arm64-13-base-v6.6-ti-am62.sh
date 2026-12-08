@@ -1,7 +1,5 @@
 #!/bin/bash
 
-export apt_proxy=192.168.1.10:3142/
-
 config=bb.org-debian-trixie-base-v6.6-ti-arm64-k3-am62
 filesize=8gb
 rootfs="debian-arm64-13-base-v6.6-ti"

@@ -1,7 +1,5 @@
 #!/bin/bash
 
-export apt_proxy=192.168.1.10:3142/
-
 config=bb.org-debian-trixie-base-v6.18-armhf-am335x
 filesize=4gb
 rootfs="debian-armhf-13-base-v6.18"
