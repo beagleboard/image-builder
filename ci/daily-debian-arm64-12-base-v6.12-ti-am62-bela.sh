@@ -7,6 +7,9 @@ rootfs="debian-arm64-12-iot-v6.12-ti-bela-testing"
 debian_short="Debian 12"
 debian_long="Debian 12 (Bookworm)"
 
+source "$(dirname "$0")/common.sh"
+
+#Bela: own yml format (icon, bmap repo, no time in name, no recommended), overrides common.sh
 compress_snapshot_image () {
 	yml_file="${device}-${export_filename}-${filesize}.img.xz.yml.txt"
 	sudo -uvoodoo mkdir -p /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
@@ -60,29 +63,12 @@ compress_snapshot_image () {
 	sudo -uvoodoo cp -v ./syft.cdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.cdx.json.xz || true
 }
 
-after_sdcard () {
-	mv ./*.img ../
-	cp -v ./syft.spdx.json.xz ../ || true
-	cp -v ./syft.cdx.json.xz ../ || true
-}
-
-if [ -d ./deploy ] ; then
-	sudo rm -rf ./deploy || true
-fi
-
-touch .notar
-touch .gitea.mirror
-echo "./RootStock-NG.sh -c ${config}"
-./RootStock-NG.sh -c ${config}
-
-source .project
+ci_build_rootfs
 
 if [ -d ./deploy/${export_filename}/ ] ; then
 	cd ./deploy/${export_filename}/
 
-	echo "sudo ./setup_sdcard.sh --img-${filesize} pocketbeagle2-${export_filename} --dtb bela-pocketbeagle2"
-	sudo ./setup_sdcard.sh --img-${filesize} pocketbeagle2-${export_filename} --dtb bela-pocketbeagle2
-	after_sdcard
+	ci_setup_sdcard pocketbeagle2 --dtb bela-pocketbeagle2
 
 	cd ../
 
