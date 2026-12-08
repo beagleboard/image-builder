@@ -14,7 +14,10 @@ compress_snapshot_image () {
 	sync
 
 	echo "- name: ${r_board} ${debian_short} ${r_name} ${time}" >> ${yml_file}
-	if [ -n "$r_support_date" ]; then
+	if [ -z "$r_kernel" ]; then
+		#vendor (ti) kernels: no r_kernel
+		echo "  description: ${debian_long} with ${r_description} for ${r_board} based on ${r_processor} processor" >> ${yml_file}
+	elif [ -n "$r_support_date" ]; then
 		echo "  description: ${debian_long} with ${r_description} for ${r_board}${r_board_adv} based on ${r_processor} processor running linux ${r_kernel}, mainline support till ${r_support_date}." >> "${yml_file}"
 	else
 		echo "  description: ${debian_long} with ${r_description} for ${r_board}${r_board_adv} based on ${r_processor} processor running linux ${r_kernel}." >> "${yml_file}"
