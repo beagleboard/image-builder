@@ -72,11 +72,7 @@ compress_snapshot_image () {
 	sudo -uvoodoo cp -v ./syft.cdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.cdx.json.xz || true
 }
 
-after_sdcard () {
-	mv ./*.img ../
-	cp -v ./syft.spdx.json.xz ../ || true
-	cp -v ./syft.cdx.json.xz ../ || true
-}
+source "$(dirname "$0")/common.sh"
 
 if [ -d ./deploy ] ; then
 	sudo rm -rf ./deploy || true
