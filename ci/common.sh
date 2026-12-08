@@ -68,3 +68,16 @@ compress_snapshot_image () {
 	sudo -uvoodoo cp -v ./syft.spdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.spdx.json.xz || true
 	sudo -uvoodoo cp -v ./syft.cdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.cdx.json.xz || true
 }
+
+ci_build_rootfs () {
+	if [ -d ./deploy ] ; then
+		sudo rm -rf ./deploy || true
+	fi
+
+	touch .notar
+	touch .gitea.mirror
+	echo "./RootStock-NG.sh -c ${config}"
+	./RootStock-NG.sh -c ${config}
+
+	source .project
+}

@@ -9,16 +9,7 @@ debian_long="Debian 13 (Trixie)"
 
 source "$(dirname "$0")/common.sh"
 
-if [ -d ./deploy ] ; then
-	sudo rm -rf ./deploy || true
-fi
-
-touch .notar
-touch .gitea.mirror
-echo "./RootStock-NG.sh -c ${config}"
-./RootStock-NG.sh -c ${config}
-
-source .project
+ci_build_rootfs
 
 if [ -d ./deploy/${export_filename}/ ] ; then
 	cd ./deploy/${export_filename}/
