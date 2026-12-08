@@ -4,15 +4,9 @@ config=bb.org-debian-trixie-console-riscv64
 filesize=4gb
 rootfs="debian-riscv64-trixie-minimal"
 
-if [ -d ./deploy ] ; then
-	sudo rm -rf ./deploy || true
-fi
+source "$(dirname "$0")/common.sh"
 
-touch .gitea.mirror
-echo "./RootStock-NG.sh -c ${config}"
-./RootStock-NG.sh -c ${config}
-
-source .project
+ci_build_rootfs --tar
 
 if [ -f ./deploy/${export_filename}.tar ] ; then
 	cd ./deploy/${export_filename}/

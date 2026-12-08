@@ -69,12 +69,18 @@ compress_snapshot_image () {
 	sudo -uvoodoo cp -v ./syft.cdx.json.xz /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/${device}-${export_filename}-${filesize}.syft.cdx.json.xz || true
 }
 
+# ci_build_rootfs [--tar]
+#   --tar: keep the rootfs tarball (deploy/${export_filename}.tar)
 ci_build_rootfs () {
 	if [ -d ./deploy ] ; then
 		sudo rm -rf ./deploy || true
 	fi
 
-	touch .notar
+	if [ "x$1" = "x--tar" ] ; then
+		rm -f .notar
+	else
+		touch .notar
+	fi
 	touch .gitea.mirror
 	echo "./RootStock-NG.sh -c ${config}"
 	./RootStock-NG.sh -c ${config}
