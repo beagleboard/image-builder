@@ -29,10 +29,10 @@ compress_snapshot_image () {
 		#Legacy
 		echo "  sbom: https://raw.githubusercontent.com/beagleboard/sbom-archive/refs/heads/main/sbom/${device}-${export_filename}-${filesize}.syft.spdx.json.xz" >> ${yml_file}
 		#Future
-		echo "  spdx-json: https://raw.githubusercontent.com/beagleboard/sbom-archive/refs/heads/main/sbom/${device}-${export_filename}-${filesize}.syft.spdx.json.xz" >> ${yml_file}
+		echo "  spdx-json: https://raw.githubusercontent.com/beagleboard/beagle-spdx-json-2026/refs/heads/main/${time}/${device}-${export_filename}-${filesize}.syft.spdx.json.xz" >> ${yml_file}
 	fi
 	if [ -f ./syft.cdx.json.xz ] ; then
-		echo "  cyclonedx-json: https://raw.githubusercontent.com/beagleboard/sbom-archive/refs/heads/main/sbom/${device}-${export_filename}-${filesize}.syft.cdx.json.xz" >> ${yml_file}
+		echo "  cyclonedx-json: https://raw.githubusercontent.com/beagleboard/beagle-cdx-json-2026/refs/heads/main/${time}/${device}-${export_filename}-${filesize}.syft.cdx.json.xz" >> ${yml_file}
 	fi
 
 	extract_size=$(du -b ./${device}-${export_filename}-${filesize}.img | awk '{print $1}')
