@@ -8,6 +8,26 @@ after_sdcard () {
 	cp -v ./syft.cdx.json.xz ../ || true
 }
 
+# xz_with_progress <file> [interval_seconds]
+#   Same as 'xz -T0 -z <file>', but prints progress every interval (default 30s).
+xz_with_progress () {
+	local file="$1"
+	local interval="${2:-30}"
+	local - ; set -o pipefail
+
+	pv -n -i "${interval}" "${file}" \
+		2> >(while read -r pct ; do echo "  xz: ${pct}% ${file}" ; done) \
+		| xz -T0 -z -c > "${file}.xz"
+	local rc=$?
+
+	if [ ${rc} -eq 0 ] ; then
+		rm -f "${file}"
+	else
+		rm -f "${file}.xz"
+	fi
+	return ${rc}
+}
+
 compress_snapshot_image () {
 	yml_file="${device}-${export_filename}-${filesize}.img.xz.yml.txt"
 	sudo -uvoodoo mkdir -p /mnt/mirror/rcn-ee.us/rootfs/${rootfs}/${time}/
@@ -44,7 +64,7 @@ compress_snapshot_image () {
 	bmaptool -d create -o ./${device}-${export_filename}-${filesize}.bmap ./${device}-${export_filename}-${filesize}.img
 
 	echo "Compressing... ${device}-${export_filename}-${filesize}.img"
-	xz -T0 -z ${device}-${export_filename}-${filesize}.img
+	xz_with_progress ${device}-${export_filename}-${filesize}.img 30
 	sync
 
 	image_download_size=$(du -b ./${device}-${export_filename}-${filesize}.img.xz | awk '{print $1}')
