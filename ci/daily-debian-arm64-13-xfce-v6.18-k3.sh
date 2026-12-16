@@ -35,7 +35,7 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 	#r_processor="TI AM67A (J722S)"
 	#r_devices="beagle-am67"
 
-	#r_name="v${r_kernel}.x-k3 ${r_short_desc}"
+	#r_name="v${r_kernel}.x-k3 ${r_short_desc} (Vulkan/Mesa 26.3.x)"
 	#device="beagley-ai" ; compress_snapshot_image
 
 	r_board="BeagleBone AI-64"
@@ -51,7 +51,7 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 	r_processor="TI AM62"
 	r_devices="beagle-am62"
 
-	r_name="v${r_kernel}.x-k3 ${r_short_desc} (Vulkan/Mesa 26.0.x)"
+	r_name="v${r_kernel}.x-k3 ${r_short_desc} (Vulkan/Mesa 26.3.x)"
 	device="beagleplay" ; compress_snapshot_image
 
 	rm -rf ${tempdir} || true
