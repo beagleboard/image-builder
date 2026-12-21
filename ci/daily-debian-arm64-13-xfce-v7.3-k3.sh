@@ -25,7 +25,7 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 
 	ci_setup_sdcard beagley-ai --dtb beagley-ai
 
-	ci_setup_sdcard bbbw2 beaglebone-black-wireless2-swap
+	ci_setup_sdcard bbbw2 --dtb beaglebone-black-wireless2-swap
 
 	cd ../
 

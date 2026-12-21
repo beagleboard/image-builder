@@ -29,7 +29,7 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 
 	ci_setup_sdcard pocketbeagle2-workshop --dtb pocketbeagle2-swap --enable-load-pb2-workshop
 
-	ci_setup_sdcard bbbw2 beaglebone-black-wireless2-swap
+	ci_setup_sdcard bbbw2 --dtb beaglebone-black-wireless2-swap
 
 	cd ../
 
