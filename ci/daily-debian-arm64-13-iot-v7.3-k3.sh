@@ -29,6 +29,8 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 
 	ci_setup_sdcard pocketbeagle2-workshop --dtb pocketbeagle2-swap --enable-load-pb2-workshop
 
+	ci_setup_sdcard bbbw2 beaglebone-black-wireless2-swap
+
 	cd ../
 
 	r_description="no desktop environment"
@@ -68,6 +70,14 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 
 	r_name="v${r_kernel}.x-k3 ${r_short_desc} (TechLab Workshop)"
 	device="pocketbeagle2-workshop" ; compress_snapshot_image
+
+	r_board="bbbw2"
+	unset r_board_adv
+	r_processor="TI AM62"
+	r_devices="bbbw2-am62"
+
+	r_name="v${r_kernel}.x-k3 ${r_short_desc}"
+	device="bbbw2" ; compress_snapshot_image
 
 	rm -rf ${tempdir} || true
 	cd ../
