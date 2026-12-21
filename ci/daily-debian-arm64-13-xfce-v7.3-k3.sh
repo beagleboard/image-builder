@@ -25,6 +25,8 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 
 	ci_setup_sdcard beagley-ai --dtb beagley-ai
 
+	ci_setup_sdcard bbbw2 beaglebone-black-wireless2-swap
+
 	cd ../
 
 	r_description="the Xfce Desktop"
@@ -53,6 +55,14 @@ if [ -d ./deploy/${export_filename}/ ] ; then
 
 	r_name="v${r_kernel}.x-k3 ${r_short_desc} (Vulkan/Mesa 26.3.x)"
 	device="beagleplay" ; compress_snapshot_image
+
+	r_board="bbbw2"
+	unset r_board_adv
+	r_processor="TI AM62"
+	r_devices="bbbw2-am62"
+
+	r_name="v${r_kernel}.x-k3 ${r_short_desc} (Vulkan/Mesa 26.3.x)"
+	device="bbbw2" ; compress_snapshot_image
 
 	rm -rf ${tempdir} || true
 	cd ../
