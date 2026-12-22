@@ -9,7 +9,7 @@ debian_long="Debian 13 (Trixie)"
 
 #https://www.kernel.org/category/releases.html
 r_kernel="7.3"
-unset r_support_date
+r_support_date="Oct, 2028"
 unset r_board_adv
 
 source "$(dirname "$0")/common.sh"
